@@ -22,6 +22,7 @@ export function duplicateAddressResponse() {
 
 export async function hasSubmittedInquiryForAddress(address: {
   serviceAddress: string;
+  addressLine2?: string | null;
   city: string;
   state: string;
   zip: string;
@@ -34,6 +35,7 @@ export async function hasSubmittedInquiryForAddress(address: {
   const rows = await db
     .select({
       serviceAddress: inquiries.serviceAddress,
+      addressLine2: inquiries.addressLine2,
       city: inquiries.city,
       state: inquiries.state,
       zip: inquiries.zip,

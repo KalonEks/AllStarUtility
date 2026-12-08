@@ -7,7 +7,7 @@ import { TurnstileWidget } from "@/components/forms/turnstile-widget";
 import { propertyTypes, referralOptions, urgencyOptions } from "@/lib/content";
 import { formatServicesNeeded } from "@/lib/display-format";
 import { business, minnesota } from "@/lib/site";
-import { constrainPhoneInput, constrainZipInput } from "@/lib/us-contact";
+import { constrainPhoneInput, constrainZipInput, formatUsNationalPhone } from "@/lib/us-contact";
 import { serviceNeededValues } from "@/lib/validation";
 import type { ConsultationFormState } from "@/lib/validation";
 import {
@@ -31,6 +31,7 @@ const defaultFormData: ConsultationFormState = {
   phone: "",
   propertyType: "residential",
   serviceAddress: "",
+  addressLine2: "",
   city: "",
   state: "MN",
   zip: "",
@@ -117,7 +118,7 @@ export function ConsultationForm({ defaultService }: { defaultService?: string }
   }, [demoMode]);
 
   function updateField(name: keyof ConsultationFormState, value: string | boolean) {
-    if (name === "serviceAddress" || name === "city" || name === "state" || name === "zip") {
+    if (name === "serviceAddress" || name === "addressLine2" || name === "city" || name === "state" || name === "zip") {
       setDuplicateAddress(false);
     }
     setFormData((current) => ({ ...current, [name]: value }));
@@ -141,6 +142,7 @@ export function ConsultationForm({ defaultService }: { defaultService?: string }
       return {
         propertyType: formData.propertyType,
         serviceAddress: formData.serviceAddress,
+        addressLine2: formData.addressLine2,
         city: formData.city,
         state: formData.state,
         zip: formData.zip,
@@ -444,6 +446,17 @@ export function ConsultationForm({ defaultService }: { defaultService?: string }
               <input className="field" name="serviceAddress" autoComplete="street-address" value={formData.serviceAddress} onChange={(event) => updateField("serviceAddress", event.target.value)} required />
               {fieldErrors.serviceAddress ? <span className="text-xs font-bold text-[#f87171]">{fieldErrors.serviceAddress}</span> : null}
             </label>
+            <label className="label">
+              Apartment, suite, etc. (optional)
+              <input
+                className="field"
+                name="addressLine2"
+                autoComplete="address-line2"
+                value={formData.addressLine2 ?? ""}
+                onChange={(event) => updateField("addressLine2", event.target.value)}
+              />
+              {fieldErrors.addressLine2 ? <span className="text-xs font-bold text-[#f87171]">{fieldErrors.addressLine2}</span> : null}
+            </label>
             <div className="grid gap-4 md:grid-cols-[1fr_120px_150px]">
               <label className="label">
                 City
@@ -469,7 +482,6 @@ export function ConsultationForm({ defaultService }: { defaultService?: string }
                   name="zip"
                   inputMode="numeric"
                   autoComplete="postal-code"
-                  placeholder="55116"
                   maxLength={10}
                   value={formData.zip}
                   onChange={(event) => updateField("zip", constrainZipInput(event.target.value))}
@@ -655,7 +667,7 @@ function ConsultationReceipt({
             <ReceiptRow label="First Name" value={data.firstName} />
             <ReceiptRow label="Last Name" value={data.lastName} />
             <ReceiptRow label="Email" value={data.email} />
-            <ReceiptRow label="Phone" value={data.phone} />
+            <ReceiptRow label="Phone" value={formatUsNationalPhone(data.phone)} />
           </dl>
         </section>
 
@@ -664,6 +676,9 @@ function ConsultationReceipt({
           <dl>
             <ReceiptRow label="Property Type" value={optionLabel(propertyTypes, data.propertyType)} />
             <ReceiptRow label="Service Address" value={data.serviceAddress} />
+            {data.addressLine2.trim() ? (
+              <ReceiptRow label="Apartment, suite, etc." value={data.addressLine2} />
+            ) : null}
             <ReceiptRow label="City" value={data.city} />
             <ReceiptRow label="State" value={data.state} />
             <ReceiptRow label="ZIP" value={data.zip} />

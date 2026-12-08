@@ -66,6 +66,7 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
   if (parsed.data.eventType === "step_completed" && parsed.data.step === 2) {
     const property = stepValidation.data as {
       serviceAddress: string;
+      addressLine2?: string | null;
       city: string;
       state: string;
       zip: string;

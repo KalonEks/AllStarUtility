@@ -6,7 +6,7 @@ import { ArrowLeft } from "lucide-react";
 import { FadeIn } from "@/components/motion";
 import { inquiries, inquiryEvents, inquiryNotes, users } from "@/db/schema";
 import { getDb } from "@/lib/db";
-import { formatHowHeard, formatInquiryMessage, formatInquiryStatus, formatPropertyType, formatServicesNeeded, formatUrgency, toTitleCase } from "@/lib/display-format";
+import { formatHowHeard, formatInquiryAddress, formatInquiryMessage, formatInquiryStatus, formatPropertyType, formatServicesNeeded, formatUrgency, toTitleCase } from "@/lib/display-format";
 import { getSession } from "@/lib/security";
 import { formatUsNationalPhone } from "@/lib/us-contact";
 
@@ -49,7 +49,16 @@ export default async function InquiryDetailPage({ params }: { params: Promise<{ 
         <div className="grid gap-8 lg:grid-cols-[1fr_360px]">
           <FadeIn className="glass-panel grid gap-4 p-5 md:p-6">
             <Field label="Name" value={toTitleCase(`${row.firstName} ${row.lastName}`)} />
-            <Field label="Service address" value={`${row.serviceAddress}, ${toTitleCase(row.city)}, ${row.state} ${row.zip}`} />
+            <Field
+              label="Service address"
+              value={formatInquiryAddress({
+                serviceAddress: row.serviceAddress,
+                addressLine2: row.addressLine2,
+                city: row.city,
+                state: row.state,
+                zip: row.zip,
+              })}
+            />
             <Field label="Phone" value={formatUsNationalPhone(row.phone)} />
             <Field label="Email" value={row.email} />
             <Field label="Preferred contact" value={toTitleCase(row.preferredContactMethod)} />

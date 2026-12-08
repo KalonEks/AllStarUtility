@@ -50,6 +50,7 @@ export async function POST(request: NextRequest) {
       phone: data.phone,
       preferredContactMethod: "phone",
       serviceAddress: data.serviceAddress,
+      addressLine2: data.addressLine2 || null,
       city: data.city,
       state: data.state,
       zip: data.zip,

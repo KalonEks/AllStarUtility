@@ -3,7 +3,6 @@ import { defaultServiceNeeded, noReferralSelected, propertyTypes, referralOption
 import { sanitizePhone, sanitizePlainText, sanitizeZip } from "@/lib/sanitize";
 import { minnesota } from "@/lib/site";
 import {
-  formatUsNationalPhone,
   includesPhoneCountryCode,
   isMinnesotaState,
   isMinnesotaZip,
@@ -20,7 +19,7 @@ function usPhoneField() {
     .refine((value) => isUsNationalPhone(value), {
       message: "Enter a valid 10-digit U.S. phone number.",
     })
-    .transform((value) => formatUsNationalPhone(value));
+    .transform((value) => value.replace(/\D/g, ""));
 }
 
 function minnesotaZipField() {
@@ -95,6 +94,13 @@ function plainText(max: number, options?: { min?: number; message?: string; mult
     .pipe(z.string().min(options?.min ?? 0, options?.message).max(max));
 }
 
+function blankablePlainText(max: number) {
+  return z
+    .union([z.string(), z.null(), z.undefined()])
+    .transform((value) => sanitizePlainText(value ?? "", { max }))
+    .pipe(z.string().max(max));
+}
+
 function optionalPlainText(max: number, options?: { multiline?: boolean }) {
   return z
     .string()
@@ -130,6 +136,7 @@ export const personalInfoStepSchema = z.object({
 export const propertyDetailsStepSchema = z.object({
   propertyType: z.enum(propertyTypeValues, { message: "Select a property type." }),
   serviceAddress: plainText(180, { min: 3, message: "Service address is required." }),
+  addressLine2: blankablePlainText(80),
   city: plainText(100, { min: 2, message: "City is required." }),
   state: minnesotaStateField(),
   zip: minnesotaZipField(),
@@ -181,6 +188,7 @@ export const inquirySchema = z.object({
     .pipe(z.email().max(160)),
   phone: usPhoneField(),
   serviceAddress: plainText(180, { min: 3 }),
+  addressLine2: blankablePlainText(80),
   city: plainText(100, { min: 2 }),
   state: minnesotaStateField(),
   zip: minnesotaZipField(),

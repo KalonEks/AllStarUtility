@@ -1,0 +1,1 @@
+ALTER TABLE "inquiries" ADD COLUMN "address_line_2" text;

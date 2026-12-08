@@ -78,14 +78,16 @@ export function sanitizeRecord(data: Record<string, unknown>) {
 
 export function addressMatchKey(parts: {
   serviceAddress: string;
+  addressLine2?: string | null;
   city: string;
   state: string;
   zip: string;
 }) {
   const street = sanitizePlainText(parts.serviceAddress).toLowerCase();
+  const unit = sanitizePlainText(parts.addressLine2 ?? "").toLowerCase();
   const city = sanitizePlainText(parts.city).toLowerCase();
   const state = sanitizePlainText(parts.state).toUpperCase();
   const zip = sanitizeZip(parts.zip);
   if (!street || !city || !state || !zip) return "";
-  return `${street}|${city}|${state}|${zip}`;
+  return `${street}|${unit}|${city}|${state}|${zip}`;
 }

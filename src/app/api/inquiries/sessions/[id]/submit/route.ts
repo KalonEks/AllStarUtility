@@ -67,6 +67,7 @@ export async function POST(request: NextRequest, context: RouteContext) {
       phone: form.phone,
       preferredContactMethod: "phone",
       serviceAddress: form.serviceAddress,
+      addressLine2: form.addressLine2 || null,
       city: form.city,
       state: form.state,
       zip: form.zip,

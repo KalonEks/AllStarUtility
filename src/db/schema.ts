@@ -33,6 +33,7 @@ export const inquiries = pgTable("inquiries", {
   phone: text("phone").notNull(),
   preferredContactMethod: text("preferred_contact_method").notNull(),
   serviceAddress: text("service_address").notNull(),
+  addressLine2: text("address_line_2"),
   city: text("city").notNull(),
   state: text("state").notNull(),
   zip: text("zip").notNull(),

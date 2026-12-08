@@ -52,6 +52,18 @@ export function formatInquiryStatus(value: string) {
   return toTitleCase(value.replace(/_/g, " "));
 }
 
+export function formatInquiryAddress(parts: {
+  serviceAddress: string;
+  addressLine2?: string | null;
+  city: string;
+  state: string;
+  zip: string;
+}) {
+  const unit = parts.addressLine2?.trim();
+  const street = unit ? `${parts.serviceAddress}, ${unit}` : parts.serviceAddress;
+  return `${street}, ${toTitleCase(parts.city)}, ${parts.state} ${parts.zip}`;
+}
+
 export function formatInquiryMessage(message: string, additionalDetails?: string | null) {
   const additional = additionalDetails?.trim();
   if (!additional) return message;

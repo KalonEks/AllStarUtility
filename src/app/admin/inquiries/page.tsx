@@ -33,6 +33,7 @@ export default async function InquiriesPage({
   if (!session) redirect("/admin");
   const params = await searchParams;
   const q = params.q?.trim() ?? "";
+  const phoneDigits = q.replace(/\D/g, "");
   const service = allowedValue(params.service, serviceNeededOptions.map(([value]) => value));
   const urgency = allowedValue(params.urgency, urgencyOptions.map(([value]) => value));
   const status = allowedValue(params.status, inquiryStatuses);
@@ -42,9 +43,12 @@ export default async function InquiriesPage({
           ilike(inquiries.firstName, `%${q}%`),
           ilike(inquiries.lastName, `%${q}%`),
           ilike(inquiries.email, `%${q}%`),
-          ilike(inquiries.phone, `%${q}%`),
+          phoneDigits.length >= 3
+            ? sql`regexp_replace(${inquiries.phone}, '\\D', '', 'g') ilike ${`%${phoneDigits}%`}`
+            : ilike(inquiries.phone, `%${q}%`),
           ilike(inquiries.city, `%${q}%`),
           ilike(inquiries.serviceAddress, `%${q}%`),
+          ilike(inquiries.addressLine2, `%${q}%`),
         )
       : undefined,
     service ? sql`${inquiries.serviceNeeded} @> ARRAY[${service}]::text[]` : undefined,

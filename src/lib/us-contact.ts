@@ -23,19 +23,10 @@ export function formatUsNationalPhone(input: string) {
 }
 
 export function constrainPhoneInput(input: string) {
-  const next = input.replace(/[^\d().\-\s]/g, "");
-  const digits = digitsOnly(next);
-  if (digits.length <= 11) return next;
-  let kept = 0;
-  let out = "";
-  for (const char of next) {
-    if (/\d/.test(char)) {
-      if (kept >= 11) continue;
-      kept += 1;
-    }
-    out += char;
-  }
-  return out;
+  const digits = digitsOnly(input).slice(0, 10);
+  if (digits.length <= 3) return digits;
+  if (digits.length <= 6) return `${digits.slice(0, 3)}-${digits.slice(3)}`;
+  return `${digits.slice(0, 3)}-${digits.slice(3, 6)}-${digits.slice(6)}`;
 }
 
 export function isMinnesotaZip(input: string) {

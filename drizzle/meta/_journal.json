@@ -22,6 +22,13 @@
       "when": 1783890000000,
       "tag": "0002_enable_rls",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796703421460,
+      "tag": "0003_address_line_2",
+      "breakpoints": true
     }
   ]
 }
