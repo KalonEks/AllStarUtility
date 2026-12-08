@@ -52,8 +52,8 @@ export const homeFeatured = [
     summary:
       "Repair, replace, install, and evaluate sewer laterals, water lines, storm work, and related utilities at the property.",
     image: {
-      src: "/images/home-work-residential-under.png",
-      alt: "Residential sewer hole with a sheet-steel trench box set in with a pull-gap; white PVC in a sub-ditch under the box, not through the walls",
+      src: "/images/home-work-residential-allstar1.jpg",
+      alt: "Excavator digging a trench in front of new houses.",
     },
     ctaLabel: "View Residential Services",
   },
@@ -63,8 +63,8 @@ export const homeFeatured = [
     summary:
       "Sewer and water work for property owners, managers, developers, contractors, and facilities teams, planned around access and disruption.",
     image: {
-      src: "/images/home-work-commercial-person-moved.png",
-      alt: "Commercial parking-lot sewer pit with a sheet-steel trench box; worker standing on the asphalt at the rim; white PVC in dirt under the box beside an office building",
+      src: "/images/home-work-commercial-allstar4.jpg",
+      alt: "Excavator and vacuum truck working along a street with pipe and a breaker staged at the curb.",
     },
     ctaLabel: "View Commercial Services",
   },
