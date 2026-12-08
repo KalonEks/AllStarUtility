@@ -16,8 +16,17 @@ export function Footer() {
           <p className="mt-2 max-w-md text-sm leading-6 text-white/72">
             Twin Cities sewer and water specialists for residential and commercial work. Family-owned and operated since {business.founded}.
           </p>
-          <p className="mt-4 text-sm text-white/72">{business.primaryAddress}</p>
-          <p className="text-sm text-white/72">{business.secondaryAddress}</p>
+          <p className="mt-4 text-sm text-white/72">
+            <span className="font-bold text-white">Address: </span>
+            {business.primaryAddress}
+          </p>
+          <div className="mt-3 text-sm text-white/72">
+            <p className="font-bold text-white">Operating Hours</p>
+            <ul className="mt-1 list-disc space-y-1 pl-5">
+              <li>{business.hours.weekdays}</li>
+              <li>{business.hours.weekend}</li>
+            </ul>
+          </div>
         </div>
         <div>
           <p className="font-black text-white">Contact</p>
@@ -26,6 +35,7 @@ export function Footer() {
             <a className="font-bold text-[var(--brand)] transition hover:text-[var(--brand-soft)]" href={`tel:${business.emergencyPhoneHref}`}>
               24/7 Emergency: {business.emergencyPhone}
             </a>
+            <p>Fax: {business.fax}</p>
             {business.email.includes("PLACEHOLDER") ? (
               <span className="text-white/55">Email pending confirmation</span>
             ) : (
@@ -43,9 +53,16 @@ export function Footer() {
           </div>
         </div>
       </div>
-      <p className="container-page py-6 text-center text-xs text-white/45">
-        © {new Date().getFullYear()} {business.name}. All rights reserved.
-      </p>
+      <div className="container-page flex flex-wrap items-center justify-center gap-x-4 gap-y-2 py-6 text-center text-xs text-white/45">
+        <Link href="/privacy-policy" className="no-underline transition hover:text-white">Privacy Policy</Link>
+        <Link href="/terms-of-use" className="no-underline transition hover:text-white">Terms of Use</Link>
+        <Link href="/disclaimer" className="no-underline transition hover:text-white">Disclaimer</Link>
+        <p>
+          © {new Date().getFullYear()}{" "}
+          <Link href="/" className="no-underline transition hover:text-white">{business.name}</Link>
+          . All rights reserved.
+        </p>
+      </div>
     </footer>
   );
 }

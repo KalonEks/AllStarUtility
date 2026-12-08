@@ -26,7 +26,7 @@ export function LandingPage({
             <div className="glass-panel p-6">
               <p className="font-black text-white">Why call us</p>
               <p className="mt-3 leading-7 text-white/78">
-                Family-owned and operated, owner/operator on the job, and a 10-year workmanship guarantee.
+                Family-owned and operated, owner/operator on the job, and a {business.warranty}.
               </p>
               <div className="mt-5 grid gap-3">
                 {urgent ? (

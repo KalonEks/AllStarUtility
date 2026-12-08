@@ -29,6 +29,7 @@ export default function AboutPage() {
             <p className="mt-4">
               We also work alongside Boston Trucking when a project calls for trucking support.
             </p>
+            <p className="mt-4">{business.warrantyStatement}</p>
           </SectionHeading>
         </div>
       </section>

@@ -9,7 +9,7 @@ export function LegalPage({ title, updated, children }: { title: string; updated
           <FadeIn>
             <p className="eyebrow">Legal</p>
             <h1 className="heading-display mt-4">{title}</h1>
-            <p className="mt-2 text-sm font-bold text-white/55">Draft. Last updated: {updated}.</p>
+            <p className="mt-2 text-sm font-bold text-white/55">Last updated: {updated}.</p>
           </FadeIn>
         </div>
         <div className="flow-divider container-page mt-10" />

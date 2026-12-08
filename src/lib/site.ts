@@ -1,19 +1,28 @@
-export const siteUrl = process.env.APP_URL || "https://www.allstarutilities.com";
+export const siteUrl = process.env.APP_URL || "https://allstarutilities.com";
+export const publicSiteUrl = "https://allstarutilities.com";
 
 export const business = {
   name: "All-Star Utilities",
   tagline: "Twin Cities Utility Specialists",
-  phone: "651-900-9704",
-  phoneHref: "16519009704",
+  phone: "612-710-8892",
+  phoneHref: "16127108892",
   emergencyPhone: "651-248-1697",
   emergencyPhoneHref: "16512481697",
   fax: "612-460-9370",
   email: "jim@mb-servicesllc.com",
   primaryAddress: "27498 Olinda Trail, Lindstrom, MN 55045",
-  secondaryAddress: "2038 Ford Parkway Ste. 322, St. Paul, MN 55116",
+  hours: {
+    summary: "Weekdays 7 a.m. to 5 p.m. Closed Saturday and Sunday.",
+    weekdays: "Mon-Fri: 7 a.m. to 5 p.m.",
+    weekend: "Sat-Sun: Closed",
+    opens: "07:00",
+    closes: "17:00",
+  },
   founded: "2014",
   founder: "Mike Boston",
-  warranty: "10-year workmanship guarantee",
+  warranty: "10-year craftsmanship warranty",
+  warrantyStatement:
+    "Our goal is to exceed your expectations – which is why we offer a 10-year craftsmanship warranty on everything we do.",
   credentials: [
     "Perma-Liner Certification #701271",
     "Confined Space Certification",

@@ -7,6 +7,7 @@ export function LocalBusinessJsonLd() {
     name: business.name,
     url: siteUrl,
     telephone: business.phone,
+    faxNumber: business.fax,
     email: business.email,
     slogan: business.tagline,
     address: {
@@ -16,6 +17,12 @@ export function LocalBusinessJsonLd() {
       addressRegion: "MN",
       postalCode: "55045",
       addressCountry: "US",
+    },
+    openingHoursSpecification: {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: business.hours.opens,
+      closes: business.hours.closes,
     },
     areaServed: ["Twin Cities metro area", "Minneapolis", "St. Paul"],
     foundingDate: "2014",

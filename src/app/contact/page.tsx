@@ -34,6 +34,17 @@ export default function ContactPage() {
       <section className="section-flow contact-page-form">
         <div className="container-page mx-auto max-w-3xl">
           <FadeIn>
+            <div className="mb-6 text-center text-sm leading-6 text-white/78">
+              <p>{business.primaryAddress}</p>
+              <p>
+                <a className="font-bold text-white no-underline" href={`tel:${business.phoneHref}`}>
+                  {business.phone}
+                </a>
+                {" · "}
+                Fax: {business.fax}
+              </p>
+              <p>{business.hours.summary}</p>
+            </div>
             <ConsultationForm />
           </FadeIn>
         </div>
