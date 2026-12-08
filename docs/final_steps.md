@@ -28,9 +28,9 @@ Published from `src/lib/site.ts`:
 
 Privacy, terms, and the disclaimer use the existing M&B Services text with All-Star Utilities, `https://allstarutilities.com`, `jim@mb-servicesllc.com`, and the Lindstrom address. The footer links those three pages beside the copyright line.
 
-## 4. Turn on Turnstile
+## 4. Turn on Turnstile — code done, redeploy required
 
-The form does not check Cloudflare Turnstile yet. It only has a hidden honeypot and a short in-memory rate limit. Add the widget and the server check, create the Turnstile site (Vercel host, the final domain, and localhost), then set `TURNSTILE_SECRET_KEY` and `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and redeploy.
+The contact form renders the Cloudflare widget on the last step and the submit routes verify the token before saving. Vercel needs `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY`, then a redeploy. Optional `TURNSTILE_HOSTNAMES` is a comma-separated allowlist. Production defaults to `all-star-utility.vercel.app`, `allstarutilities.com`, and `www.allstarutilities.com`, and never treats localhost as a production host.
 
 ## 5. Lock the database — done
 

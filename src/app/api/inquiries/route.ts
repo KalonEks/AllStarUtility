@@ -4,6 +4,7 @@ import { getDb } from "@/lib/db";
 import { duplicateAddressResponse, hasSubmittedInquiryForAddress } from "@/lib/duplicate-address";
 import { sendInquiryEmail } from "@/lib/email";
 import { hashIp } from "@/lib/security";
+import { turnstileRejected, verifyTurnstileToken } from "@/lib/turnstile";
 import { inquirySchema } from "@/lib/validation";
 
 const rateLimit = new Map<string, { count: number; resetAt: number }>();
@@ -20,11 +21,15 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ ok: true });
   }
 
+  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+  if (!(await verifyTurnstileToken(data.turnstileToken, ip))) {
+    return turnstileRejected();
+  }
+
   if (await hasSubmittedInquiryForAddress(data)) {
     return duplicateAddressResponse();
   }
 
-  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
   const ipHash = hashIp(ip);
   const current = rateLimit.get(ipHash);
   if (current && current.resetAt > Date.now() && current.count >= 5) {

@@ -6,6 +6,7 @@ import { getDb } from "@/lib/db";
 import { duplicateAddressResponse, hasSubmittedInquiryForAddress } from "@/lib/duplicate-address";
 import { sendInquiryEmail } from "@/lib/email";
 import { hashIp } from "@/lib/security";
+import { turnstileRejected, verifyTurnstileToken } from "@/lib/turnstile";
 import { consultationFormSchema } from "@/lib/validation";
 
 type RouteContext = { params: Promise<{ id: string }> };
@@ -26,6 +27,10 @@ export async function POST(request: NextRequest, context: RouteContext) {
   }
 
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+  if (!(await verifyTurnstileToken(data.turnstileToken, ip))) {
+    return turnstileRejected();
+  }
+
   const ipHash = hashIp(ip);
   const current = rateLimit.get(ipHash);
   if (current && current.resetAt > Date.now() && current.count >= 5) {

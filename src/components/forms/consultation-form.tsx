@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Check, Phone, Send } from "lucide-react";
 import { ServiceNeededSelect } from "@/components/forms/service-needed-select";
+import { TurnstileWidget } from "@/components/forms/turnstile-widget";
 import { propertyTypes, referralOptions, urgencyOptions } from "@/lib/content";
 import { formatServicesNeeded } from "@/lib/display-format";
 import { business, minnesota } from "@/lib/site";
@@ -43,6 +44,7 @@ const defaultFormData: ConsultationFormState = {
   turnstileToken: "",
 };
 
+const turnstileSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "";
 const SESSION_STORAGE_KEY = "asu_consultation_session_id";
 const DEMO_SESSION_ID = "demo-session";
 const RECEIPT_HEADING_ID = "consultation-receipt-heading";
@@ -73,6 +75,7 @@ export function ConsultationForm({ defaultService }: { defaultService?: string }
   const [status, setStatus] = useState<"idle" | "saving" | "submitting" | "success" | "error">("idle");
   const [message, setMessage] = useState("");
   const [duplicateAddress, setDuplicateAddress] = useState(false);
+  const [turnstileReset, setTurnstileReset] = useState(0);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const trackingRef = useRef<Record<string, string>>({});
 
@@ -285,6 +288,10 @@ export function ConsultationForm({ defaultService }: { defaultService?: string }
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!validateCurrentStep()) return;
+    if (!demoMode && turnstileSiteKey && !formData.turnstileToken) {
+      setFieldErrors({ turnstileToken: "Complete the security check before submitting." });
+      return;
+    }
     if (!sessionId) {
       setStatus("error");
       setMessage("Your session expired. Please start again from step 1.");
@@ -317,6 +324,8 @@ export function ConsultationForm({ defaultService }: { defaultService?: string }
     }
 
     const body = await response.json().catch(() => null);
+    updateField("turnstileToken", "");
+    setTurnstileReset((current) => current + 1);
     applyRequestError(body, "The form could not be submitted. Please call All-Star Utilities if the issue is urgent.");
   }
 
@@ -538,6 +547,16 @@ export function ConsultationForm({ defaultService }: { defaultService?: string }
               I consent to All-Star Utilities storing this inquiry and contacting me about the requested sewer, water, excavation, or pipe lining service.
             </label>
             {fieldErrors.consent ? <span className="text-xs font-bold text-[#f87171]">{fieldErrors.consent}</span> : null}
+            {!demoMode && turnstileSiteKey ? (
+              <div>
+                <TurnstileWidget
+                  siteKey={turnstileSiteKey}
+                  resetKey={turnstileReset}
+                  onToken={(token) => updateField("turnstileToken", token)}
+                />
+                {fieldErrors.turnstileToken ? <span className="text-xs font-bold text-[#f87171]">{fieldErrors.turnstileToken}</span> : null}
+              </div>
+            ) : null}
           </>
         ) : null}
 
