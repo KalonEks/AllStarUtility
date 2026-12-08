@@ -17,7 +17,7 @@ export type ServicePageContent = {
   process: string[];
   defaultService?: string;
   ctaTitle?: string;
-  image?: { src: string; alt: string; caption: string };
+  image?: { src: string; alt: string; caption: string; focus?: string };
   pipeLiningCallout?: {
     eyebrow: string;
     title: string;
@@ -179,7 +179,7 @@ export function ServicePage({ content }: { content: ServicePageContent }) {
             alt=""
             fill
             priority
-            className="object-cover object-center"
+            className={`object-cover ${content.image!.focus ?? "object-center"}`}
             sizes="100vw"
             aria-hidden
           />

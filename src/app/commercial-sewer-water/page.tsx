@@ -29,8 +29,9 @@ const content = {
     "We help plan the next step, whether that is evaluation, excavation, replacement, or pipe lining where suitable.",
   ],
   image: {
-    src: "/images/commercial-service.png",
-    alt: "Commercial sewer and water utility work with excavation, pipe, and site controls",
+    src: "/images/commercial-allstar2.jpg",
+    alt: "Vacuum truck and excavator working beside a new building, with a crew member in the excavation.",
+    focus: "object-[center_30%]",
     caption: "Commercial utility work needs a plan for access, safety, service continuity, and the least disruptive repair that fits the conditions.",
   },
   pipeLiningCallout: {

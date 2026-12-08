@@ -51,8 +51,8 @@ export function HomePage() {
       <section className="home-hero" aria-label="Introduction">
         <div className="home-hero__media">
           <Image
-            src="/images/home-hero-pvc.png"
-            alt="Overcast Twin Cities job site: a sheet-steel trench box in a front-yard excavation with white PVC sewer pipe on gravel, a mini-excavator, and a crew member at the rim."
+            src="/images/home-hero-allstar1.jpg"
+            alt="Excavator digging a trench in front of new houses at a Twin Cities job site."
             fill
             priority
             className="object-cover object-center"

@@ -49,6 +49,7 @@ export function formatHowHeard(value: string | null | undefined) {
 }
 
 export function formatInquiryStatus(value: string) {
+  if (value === "WON") return "Completed";
   return toTitleCase(value.replace(/_/g, " "));
 }
 

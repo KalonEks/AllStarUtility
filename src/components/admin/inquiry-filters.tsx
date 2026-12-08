@@ -93,7 +93,7 @@ export function InquiryFilters({
           <label className="label">
             Status
             <select className="field" name="status" defaultValue={status}>
-              <option value="">All statuses</option>
+              <option value="">Open inquiries</option>
               {statusOptions.map((value) => (
                 <option key={value} value={value}>
                   {formatInquiryStatus(value)}

@@ -77,7 +77,9 @@ export default async function InquiryDetailPage({ params }: { params: Promise<{ 
                   Status
                   <select className="field" name="status" defaultValue={row.status}>
                     {["NEW", "CONTACTED", "SCHEDULED", "ESTIMATE_SENT", "WON", "LOST", "SPAM", "ARCHIVED"].map((status) => (
-                      <option key={status}>{status}</option>
+                      <option key={status} value={status}>
+                        {formatInquiryStatus(status)}
+                      </option>
                     ))}
                   </select>
                 </label>

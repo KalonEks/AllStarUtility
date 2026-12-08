@@ -1113,9 +1113,23 @@ button.field {
 .home-trust__grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1.5rem;
+  grid-template-rows: auto auto auto auto;
+  column-gap: 1.5rem;
+  row-gap: 0.25rem;
   padding-block: 1.5rem;
   text-align: center;
+}
+
+.home-trust__item {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  align-items: end;
+  justify-items: center;
+}
+
+.home-trust__item:nth-child(n + 3) {
+  margin-top: 1.25rem;
 }
 
 .home-trust__value {
@@ -1126,7 +1140,7 @@ button.field {
 }
 
 .home-trust__label {
-  margin-top: 0.25rem;
+  align-self: start;
   font-size: 0.8125rem;
   color: var(--muted);
 }
@@ -1332,7 +1346,7 @@ button.field {
 
   .home-trust__grid {
     padding-block: 2rem;
-    gap: 1.5rem 2rem;
+    column-gap: 2rem;
   }
 
   .home-cta__actions {
@@ -1358,8 +1372,14 @@ button.field {
 
   .home-trust__grid {
     grid-template-columns: repeat(4, 1fr);
-    gap: 0;
+    grid-template-rows: auto auto;
+    column-gap: 0;
+    row-gap: 0.25rem;
     padding-block: 2.25rem;
+  }
+
+  .home-trust__item:nth-child(n + 3) {
+    margin-top: 0;
   }
 
   .home-trust__item:not(:first-child) {

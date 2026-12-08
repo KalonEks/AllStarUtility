@@ -37,8 +37,9 @@ const content = {
     "We walk you through whether excavation, replacement, pipe lining, or more evaluation makes sense.",
   ],
   image: {
-    src: "/images/residential-service.png",
-    alt: "Residential sewer and water line replacement with an excavated trench and utility pipe",
+    src: "/images/residential-allstar3.jpg",
+    alt: "Excavator and vacuum truck working a residential street with pipe and gravel staged nearby.",
+    focus: "object-[center_20%]",
     caption: "Residential sewer and water work often comes down to careful access, clean excavation, and choosing the right repair path.",
   },
   pipeLiningCallout: {

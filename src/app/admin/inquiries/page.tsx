@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { Metadata } from "next";
-import { and, desc, eq, ilike, or, sql } from "drizzle-orm";
+import { and, desc, eq, ilike, notInArray, or, sql } from "drizzle-orm";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { InquiryFilters } from "@/components/admin/inquiry-filters";
@@ -53,7 +53,9 @@ export default async function InquiriesPage({
       : undefined,
     service ? sql`${inquiries.serviceNeeded} @> ARRAY[${service}]::text[]` : undefined,
     urgency ? eq(inquiries.urgency, urgency) : undefined,
-    status ? eq(inquiries.status, status as (typeof inquiryStatuses)[number]) : undefined,
+    status
+      ? eq(inquiries.status, status as (typeof inquiryStatuses)[number])
+      : notInArray(inquiries.status, ["WON", "ARCHIVED"]),
   ].filter(Boolean);
   const db = getDb();
   const rows = await db
@@ -70,7 +72,7 @@ export default async function InquiriesPage({
         showDivider={false}
         eyebrow="Admin dashboard"
         title="Consultation inquiries"
-        description="Newest 100 records. Search matches name, email, phone, city, or address."
+        description="Open inquiries. Completed and archived stay hidden until you filter for that status. Search matches name, email, phone, city, or address."
       />
       <section className="section-flow contact-page-form">
         <div className="container-page">
